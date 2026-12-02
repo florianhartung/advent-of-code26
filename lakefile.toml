@@ -2,15 +2,21 @@ name = "advent-of-code26"
 version = "0.1.0"
 defaultTargets = ["day1"]
 
-# As of the time of this writing, sheets 1 and 2 share the same Common.lean. Therefore, we can make
-# it into its own library.
-[[lean_lib]]
-name = "common"
-
 [[lean_exe]]
-name = "day1"
+name = "entry"
 
 [[require]]
 name = "batteries"
 scope = "leanprover-community"
 rev = "v4.35.0"
+
+# Days
+
+[[lean_lib]]
+name = "day1"
+
+# [[lean_lib]]
+# name = "day2"
+
+# [[lean_lib]]
+# name = "day3"

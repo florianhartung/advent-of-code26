@@ -1,11 +1,24 @@
 import Batteries.CodeAction
-import common
 
-def Ids {N : Nat} {_ : N >= 3} := Vector Nat N
+namespace day1
 
+-- def Ids {N : Nat} {_ : N >= 3} := Vector Nat N
+abbrev Ids := Array Nat
 
-def parse (inputData : String) : Ids := sorry
+def parseLine (line : String.Slice) : Except String Nat := (line.toNat?).elim (.error s!"Invalid number: `{line}`") .ok
 
-def solve (inputData : Ids) : Nat := sorry
+def parse (inputData : String) : Except String Ids := (((inputData.lines.map (·.trimAscii)).filter (¬·.isEmpty)).mapM parseLine).toArray
 
-def main : IO Unit := harness parse solve
+def solve (inputData : Ids) : Nat :=
+  let frequencies := inputData.toList.eraseDups.map (fun x => (x, inputData.count x))
+  let sortedFrequencies := frequencies.mergeSort (fun a b => a.snd > b.snd)
+  let topThree := (sortedFrequencies.take 3).map (·.fst)
+  topThree.prod
+
+def solve2 (inputData : Ids) : Nat :=
+  let frequencies := inputData.toList.eraseDups.map (fun x => (x, inputData.count x))
+  let sortedFrequencies := frequencies.mergeSort (fun a b => a.snd > b.snd)
+  let bottomThree := (sortedFrequencies.reverse.take 3).map (·.fst)
+  bottomThree.prod
+
+end day1
