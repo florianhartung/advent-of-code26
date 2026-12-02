@@ -7,7 +7,10 @@ abbrev Ids := Array Nat
 
 def parseLine (line : String.Slice) : Except String Nat := (line.toNat?).elim (.error s!"Invalid number: `{line}`") .ok
 
-def parse (inputData : String) : Except String Ids := (((inputData.lines.map (·.trimAscii)).filter (¬·.isEmpty)).mapM parseLine).toArray
+def parse (inputData : String) : Except String Ids :=
+  let cleaned := (inputData.lines.map (·.trimAscii)).filter (¬·.isEmpty)
+  let parsed := (cleaned.mapM parseLine)
+  parsed.toArray
 
 def solve (inputData : Ids) : Nat :=
   let frequencies := inputData.toList.eraseDups.map (fun x => (x, inputData.count x))
