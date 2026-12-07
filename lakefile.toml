@@ -20,8 +20,8 @@ rev = "v4.35.0"
 [[lean_lib]]
 name = "day1"
 
-# [[lean_lib]]
-# name = "day2"
+[[lean_lib]]
+name = "day2"
 
 # [[lean_lib]]
 # name = "day3"
