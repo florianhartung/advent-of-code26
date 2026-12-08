@@ -35,6 +35,9 @@ def isCorrect (f : Ids -> Nat) : Prop :=
   -> n3 ≠ other -> ids.count n1 > ids.count n2 -> ids.count n2 > ids.count n3 -> ids.count n3 > ids.count other
   -> f ids = n1 * n2 * n3
 
+theorem first_is_largest_after_sorting : ∀ (l : List A) (f : (A -> Nat)),
+  sorted.length > 0 -> sorted = l.mergeSort (f · < f ·) -> sorted = first :: rest -> rest.all (f · < f first) := by
+  sorry
 
 theorem take_map : ∀ (l : List _),
   (l.take n).map mapper = (l.map mapper).take n := sorry
@@ -80,6 +83,7 @@ theorem solve_is_correct : isCorrect solve := by
   rename_i mapFsts _ _
 
   have top1 : a1 = n1 := by
+
     sorry
 
   have top2 : a2 = n2 := by
